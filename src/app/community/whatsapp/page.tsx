@@ -12,7 +12,7 @@ const mailLink = (email: string, subject: string, body: string) =>
 const groups = [
   {
     id: "parents",
-    title: "Next Gen parents and guardians",
+    heading: "Next Gen parents and guardians",
     description:
       "Email us from the parent or guardian address used for registration. We’ll match it to your registration before sharing an invite. Please don’t include your child’s name, birth date, or phone number.",
     email: site.email,
@@ -21,7 +21,7 @@ const groups = [
   },
   {
     id: "adults",
-    title: "Link & Dink · Montgomery County adult players",
+    heading: "Link & Dink · Montgomery County adult players",
     description:
       "Tell us your name and where you usually play. We’ll review the request and reply privately.",
     email: "admin@linkanddink.com",
@@ -39,9 +39,9 @@ export default function WhatsAppRequestsPage() {
           A group admin reviews requests. The buttons open a draft in your email app.
           Nothing is sent until you send it.
         </p>
-        {groups.map(({ id, title, description, email, subject, body }) => (
+        {groups.map(({ id, heading, description, email, subject, body }) => (
           <section key={id} id={id} className="mt-8 scroll-mt-24 rounded-2xl border border-ngpa-slate bg-ngpa-panel p-6">
-            <h2 className="font-heading text-xl font-bold">{title}</h2>
+            <h2 className="font-heading text-xl font-bold">{heading}</h2>
             <p className="mt-3 text-ngpa-white/75">{description}</p>
             <a className="mt-4 inline-flex min-h-[44px] items-center rounded-full bg-ngpa-teal px-5 font-bold text-ngpa-deep" href={mailLink(email, subject, body)}>
               Email a request for {id === "parents" ? "Next Gen" : "Link & Dink"}
