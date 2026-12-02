@@ -7,24 +7,7 @@ import {
   WHATSAPP_NGA_GROUP_URL,
 } from "../src/lib/email/signature";
 
-/**
- * THE community-invite web invariants.
- *
- * Both WhatsApp groups have led every recipient-facing email since 2026-08-19,
- * but until 2026-08-25 the web carried the parent group on ONE page, as the 4th
- * pill in a social row labelled just "WhatsApp" — and never carried the adult
- * group at all. `CommunityGroupsCard` is the fix; this file pins the two things
- * that would silently undo it: a page quietly dropping the card, and the two
- * URL shapes being "unified" by someone who noticed they differ.
- *
- * Source-level, like invariant-email-signature.spec.ts: /schedule and /fall are
- * async server components that fetch Notion and Stripe, so rendering them here
- * would need fixtures for data this assertion doesn't care about. The structural
- * claim — "this page composes the card" — is exactly what must not drift.
- * Placement and the rendered CTA are asserted in homepage.spec.ts, which drives
- * a real browser.
- */
-
+/** Keep the moderated community entry points visible without publishing an invite. */
 const ROOT = process.cwd();
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
@@ -92,33 +75,20 @@ test.describe("community groups — the card", () => {
   });
 });
 
-test.describe("community groups — the two URL shapes are deliberate", () => {
-  /**
-   * Same invite codes, different share params: web uses `?s=cl&p=i&mlu=2`,
-   * email uses `?mode=gi_t`. Both are live. A well-meaning "let's have one
-   * constant" refactor would repoint one channel's links, so the split is
-   * pinned rather than left to a comment.
-   */
-  const inviteCode = (url: string) =>
-    new URL(url).pathname.replace(/^\//, "");
-
-  test("web and email point at the SAME two groups", () => {
-    expect(inviteCode(site.whatsapp)).toBe(inviteCode(WHATSAPP_NGA_GROUP_URL));
-    expect(inviteCode(site.whatsappLinkAndDink)).toBe(
-      inviteCode(WHATSAPP_LD_GROUP_URL),
-    );
+test.describe("community groups — no public invite tokens", () => {
+  test("web and email use the same moderated destinations", () => {
+    expect(site.whatsapp).toBe(WHATSAPP_NGA_GROUP_URL);
+    expect(site.whatsappLinkAndDink).toBe(WHATSAPP_LD_GROUP_URL);
+    expect(new URL(site.whatsapp).pathname).toBe("/community/whatsapp");
+    expect(new URL(site.whatsapp).hash).toBe("#parents");
+    expect(new URL(site.whatsappLinkAndDink).hash).toBe("#adults");
   });
 
-  test("web surfaces use the web share params", () => {
-    for (const url of [site.whatsapp, site.whatsappLinkAndDink]) {
-      expect(url).toContain("?s=cl&p=i&mlu=2");
-      expect(url).not.toContain("mode=gi_t");
-    }
-  });
-
-  test("email constants keep theirs", () => {
-    for (const url of [WHATSAPP_NGA_GROUP_URL, WHATSAPP_LD_GROUP_URL]) {
-      expect(url).toContain("?mode=gi_t");
-    }
+  test("the request page stays a private, manual-review handoff", () => {
+    const page = read("src/app/community/whatsapp/page.tsx");
+    expect(page).toContain("parent or guardian address used for registration");
+    expect(page).toContain("mailto:");
+    expect(page).not.toMatch(/chat\.whatsapp\.com/);
+    expect(page).not.toContain("<form");
   });
 });

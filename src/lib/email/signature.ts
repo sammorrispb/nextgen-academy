@@ -33,13 +33,11 @@ import { c, s } from "./brand";
 export const COACH_PHONE_DISPLAY = "301-325-4731";
 export const COACH_PHONE_TEL = "13013254731";
 
-// The same groups the codebase already pointed at — only WhatsApp's
-// share-source params differ from the links Sam pasted, so the invite codes
-// are unchanged and the existing constants stay authoritative.
+// Group links point to staff-reviewed requests, never public invite tokens.
 export const WHATSAPP_NGA_GROUP_URL =
-  "https://chat.whatsapp.com/D298cbHYUZo53zdBkbafq8?mode=gi_t";
+  "https://nextgenpbacademy.com/community/whatsapp#parents";
 export const WHATSAPP_LD_GROUP_URL =
-  "https://chat.whatsapp.com/LaRjBQT8O5p5aJS5vSAk0i?mode=gi_t";
+  "https://nextgenpbacademy.com/community/whatsapp#adults";
 
 /** Phone only — for templates that carry the invites somewhere else. */
 export function phoneLineHtml(): string {
