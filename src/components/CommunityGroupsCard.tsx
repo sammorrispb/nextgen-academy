@@ -1,26 +1,7 @@
 import { site } from "@/data/site";
 import TrackedCTA from "@/components/TrackedCTA";
 
-/**
- * The parent-group invite, as a labelled CTA rather than a bare social icon.
- *
- * Both community groups have led every recipient-facing email since 2026-08-19
- * (`whatsappGroupsTopHtml()` in src/lib/email/signature.ts). The web surfaces
- * never caught up — the invite existed only as the 4th pill in the homepage
- * contact strip, labelled just "WhatsApp", on one page. This card is the web
- * half of that pairing, and its copy echoes the email verbatim so the two
- * channels can't drift apart.
- *
- * BRAND_GUIDELINES.md's "never publish the invite URL on the public website"
- * rule was superseded for exactly this (Sam, 2026-08-25); the homepage pill had
- * already diverged from it, which agent-log.md flagged on 2026-08-19 as needing
- * Sam's call. The privacy half of that rule still binds and is why the copy
- * names the shared room ("the other Next Gen parents") — a parent should know
- * the space is shared before they tap.
- *
- * No `→` on either link. The arrow marks a page's one primary CTA (register,
- * book, see sessions); a standing community invite must not compete with it.
- */
+/** The group requests remain visible without giving out an invite link. */
 
 interface CommunityGroupsCardProps {
   /** Analytics section, e.g. "schedule_community". */
@@ -64,7 +45,7 @@ export default function CommunityGroupsCard({
           className="inline-flex items-center gap-2 px-7 py-4 bg-ngpa-teal text-ngpa-deep font-heading font-bold rounded-full hover:bg-ngpa-teal-bright transition-colors min-h-[48px]"
         >
           <WhatsAppIcon />
-          Join Next Gen parents on WhatsApp
+          Request to join Next Gen parents on WhatsApp
         </TrackedCTA>
 
         <p className="mt-6 text-sm text-ngpa-white/60 leading-relaxed">
@@ -77,9 +58,9 @@ export default function CommunityGroupsCard({
             rel="noopener noreferrer"
             className="text-ngpa-teal font-bold hover:text-ngpa-teal-bright underline-offset-4 hover:underline transition-colors"
           >
-            Link &amp; Dink on WhatsApp
+            Request to join Link &amp; Dink on WhatsApp
           </TrackedCTA>{" "}
-          is the adult group for pickup play around MoCo.
+          for adult pickup play around MoCo.
         </p>
       </div>
     </section>

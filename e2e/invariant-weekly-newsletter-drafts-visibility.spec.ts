@@ -239,7 +239,7 @@ for (const issue of [
           expect(body).not.toContain("Montgomery Village junior tournament");
           expect(body.includes("Winter league interest: Montgomery Village and Frederick")).toBe(!issue.winterSuppressed);
           expect(body).toContain("/book/private-lesson");
-          expect(body).toContain("Unsubscribe"); expect(body).toContain("chat.whatsapp.com");
+          expect(body).toContain("Unsubscribe"); expect(body).toContain("nextgenpbacademy.com/community/whatsapp");
         }
       }
       const stamps = stub.calls.filter(call => call.method === "PATCH" && call.url.includes(issue.id));

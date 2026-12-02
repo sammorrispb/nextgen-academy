@@ -1,7 +1,7 @@
 import { c, s } from "./brand";
 
 export const WHATSAPP_PARENT_GROUP_URL =
-  "https://chat.whatsapp.com/D298cbHYUZo53zdBkbafq8?mode=gi_t";
+  "https://nextgenpbacademy.com/community/whatsapp#parents";
 
 // Rides along on every registrant-facing email (booking confirmation,
 // reminder, post-session recap, no-show rebook) plus the newsletter welcome —
@@ -16,7 +16,7 @@ export function whatsappInviteHtml(): string {
   return `<div style="${s.card}">
     <p style="margin:0 0 6px 0;font-size:13px;color:${c.muted};text-transform:uppercase;letter-spacing:0.15em;font-weight:700;">You&rsquo;re invited &mdash; Next Gen parent WhatsApp</p>
     <p style="margin:0;color:${c.text};font-size:14px;line-height:1.55;">
-      Quickest way to reach the other Next Gen parents &mdash; carpool plans, who&rsquo;s coming this week, what&rsquo;s working for your kid. Coach Sam&rsquo;s in there too. <a href="${WHATSAPP_PARENT_GROUP_URL}" style="${s.link}font-weight:700;">Open the WhatsApp group.</a> Better, together.
+      Quickest way to reach the other Next Gen parents &mdash; carpool plans, who&rsquo;s coming this week, what&rsquo;s working for your kid. Coach Sam&rsquo;s in there too. <a href="${WHATSAPP_PARENT_GROUP_URL}" style="${s.link}font-weight:700;">Request to join the parent group.</a> Better, together.
     </p>
   </div>`;
 }

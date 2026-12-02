@@ -47,7 +47,7 @@ for (const issue of rampDrafts) {
       expect(body).not.toContain("Montgomery Village junior tournament");
       expect(body.includes("Winter league interest: Montgomery Village and Frederick")).toBe(!issue.excludesWinter);
       expect(body).toContain("$50"); expect(body).toContain("$60"); expect(body).toContain("4–7 PM ET");
-      expect(body).toContain("/book/private-lesson"); expect(body).toContain("Unsubscribe"); expect(body).toContain("chat.whatsapp.com");
+      expect(body).toContain("/book/private-lesson"); expect(body).toContain("Unsubscribe"); expect(body).toContain("nextgenpbacademy.com/community/whatsapp");
       expect(body).toContain("Try one thing.");
     }
     expect(weeklyNewsletterHtml(input)).toContain(issue.previewText);
@@ -97,7 +97,7 @@ test("winter leads both MIME parts once, ahead of fall, with supporting offers i
     expect(body).toContain("4:00–7:00 PM");
     expect(body).toContain("/book/private-lesson");
     expect(body).toContain("Unsubscribe");
-    expect(body).toContain("chat.whatsapp.com");
+    expect(body).toContain("nextgenpbacademy.com/community/whatsapp");
   }
   expect(weeklyNewsletterHtml(input)).toContain(input.editorial!.previewText);
   const ordinary = { ...input, editorial: null };
